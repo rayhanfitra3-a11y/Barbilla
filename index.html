@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbilla — Jajanan Khas Daerah Nusantara</title>
+  <meta name="description"
+    content="Barbilla menyajikan jajanan khas daerah autentik Nusantara. Keripik tempe, kue lapis, klepon, dan camilan tradisional lezat untuk oleh-oleh ke seluruh Indonesia." />
+  <link rel="icon" type="image/png" href="images/unnamed.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════════════════════
+       LOADING / SPLASH SCREEN
+       Animasi estetis saat halaman pertama kali dibuka.
+       Logo, uap, dan snack orbit yang perlahan terungkap.
+  ═════════════════════════════════════════════════════════ -->
+  <div id="LOADING-SCREEN" class="loading-screen">
+    <!-- DEKORASI UAP HALUS -->
+    <div class="steam-container">
+      <div class="steam"></div>
+      <div class="steam"></div>
+      <div class="steam"></div>
+
+      <!-- ORBIT RING DENGAN EMOJI JAJANAN -->
+      <div class="orbit-ring">
+        <span class="orbit-dot">🍡</span>
+        <span class="orbit-dot">🍪</span>
+        <span class="orbit-dot">🍘</span>
+        <span class="orbit-dot">🌿</span>
+      </div>
+
+      <!-- LOGO REVEAL — GAMBAR DARI data.js -->
+      <img src="" alt="Logo Barbilla" class="loading-logo" />
+    </div>
+
+    <!-- TEKS LOADING — DARI data.js -->
+    <p class="loading-text"></p>
+    <p class="loading-subtext"></p>
+
+    <!-- PROGRESS BAR -->
+    <div class="loading-progress-wrap">
+      <div class="loading-progress-bar"></div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       HEADER & NAVIGASI
+       Logo melingkar baru + menu navigasi multi-halaman
+  ═════════════════════════════════════════════════════════ -->
+  <header id="SITE-HEADER" class="site-header">
+    <div class="container header-inner">
+
+      <!-- LOGO BARU (MELINGKAR) — DARI data.js -->
+      <a href="#" class="logo" onclick="navigateTo('home'); return false;">
+        <img src="" alt="Logo Barbilla" class="logo-img js-logo-img" />
+        <span class="logo-text js-logo-text"></span>
+      </a>
+
+      <!-- NAVIGASI DESKTOP — DI-RENDER DARI data.js -->
+      <nav class="desktop-nav" id="DESKTOP-NAV-LINKS">
+        <!-- MENU AKAN MUNCUL DI SINI OTOMATIS -->
+      </nav>
+
+      <!-- HAMBURGER MOBILE -->
+      <button class="hamburger" onclick="openMobileNav()" aria-label="Buka Menu">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- PANEL MOBILE (di luar header agar tidak kena backdrop-filter) -->
+  <div id="MOBILE-NAV-PANEL" class="mobile-nav-panel">
+    <div class="mobile-backdrop" onclick="closeMobileNav()"></div>
+    <div class="mobile-drawer">
+      <div class="mobile-drawer-header">
+        <span class="mobile-drawer-title">Menu</span>
+        <button class="close-btn" onclick="closeMobileNav()" aria-label="Tutup Menu">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav-links" id="MOBILE-NAV-LINKS">
+        <!-- MENU MOBILE DARI data.js -->
+      </nav>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       PAGE: HOME — SEJARAH BARBILLA
+       Halaman utama berisi sejarah/kisah asal-usul Barbilla.
+       Teks sejarah dan gambar di-render dari data.js
+  ═════════════════════════════════════════════════════════ -->
+  <div id="PAGE-HOME" class="page">
+
+    <!-- SEJARAH: SPLIT-SCREEN LAYOUT -->
+    <section class="sejarah-section batik-pattern">
+      <div class="container">
+        <div class="sejarah-grid">
+
+          <!-- KOLOM TEKS SEJARAH — DARI data.js -->
+          <div class="sejarah-text">
+            <span class="section-label label-terra" id="SEJARAH-LABEL"></span>
+            <h1 class="sejarah-title" id="SEJARAH-TITLE"></h1>
+            <div class="sejarah-body" id="SEJARAH-BODY">
+              <!-- PARAGRAF SEJARAH DARI data.js -->
+            </div>
+            <button class="sejarah-cta" id="SEJARAH-CTA"></button>
+          </div>
+
+          <!-- KOLOM GAMBAR SEJARAH -->
+          <div class="sejarah-img-wrap">
+            <div class="sejarah-deco-ring"></div>
+            <div class="sejarah-deco-circle"></div>
+            <img id="SEJARAH-IMAGE" src="" alt="" class="sejarah-img" />
+            <div class="sejarah-float-badge">
+              <span class="sejarah-float-icon">📜</span>
+              <div>
+                <p class="sejarah-float-title" id="SEJARAH-BADGE-TITLE"></p>
+                <p class="sejarah-float-sub" id="SEJARAH-BADGE-SUB"></p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- KENAPA MEMILIH JAJANAN KAMI -->
+    <section class="kenapa-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label label-green" id="KENAPA-LABEL"></span>
+          <h2 class="section-title" id="KENAPA-TITLE"></h2>
+          <p class="section-desc" id="KENAPA-DESC"></p>
+        </div>
+        <div class="kenapa-grid" id="KENAPA-GRID">
+          <!-- KARTU KEUNGGULAN DARI data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONI PELANGGAN — FOTO BERGERAK MARQUEE -->
+    <section class="testimoni-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label label-terra" id="TESTIMONI-LABEL"></span>
+          <h2 class="section-title" id="TESTIMONI-TITLE"></h2>
+          <p class="section-desc" id="TESTIMONI-DESC"></p>
+        </div>
+      </div>
+
+      <!-- BARIS 1: kiri → kanan -->
+      <div class="marquee-wrap">
+        <div class="marquee-track marquee-left-to-right" id="TESTIMONI-ROW1">
+          <!-- Foto akan di-render dari data.js -->
+        </div>
+      </div>
+
+      <!-- BARIS 2: kanan → kiri -->
+      <div class="marquee-wrap" style="margin-top: 1.5rem;">
+        <div class="marquee-track marquee-right-to-left" id="TESTIMONI-ROW2">
+          <!-- Foto akan di-render dari data.js -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       PAGE: KATALOG JAJANAN
+       Muncul saat menu "KATALOG JAJANAN" diklik.
+       Banner + grid produk di-render dari data.js
+  ═════════════════════════════════════════════════════════ -->
+  <div id="PAGE-KATALOG" class="page">
+    <!-- BANNER HEADER DENGAN FOTO NAMPAN JAJANAN -->
+    <div class="page-banner">
+      <img src="" alt="" class="page-banner-img" />
+      <div class="page-banner-overlay"></div>
+      <div class="page-banner-content">
+        <h1 class="page-banner-title"></h1>
+        <p class="page-banner-sub"></p>
+      </div>
+    </div>
+
+    <!-- GRID KARTU PRODUK — DARI data.js -->
+    <section class="product-grid-section batik-pattern">
+      <div class="container">
+        <div class="product-grid">
+          <!-- KARTU PRODUK AKAN MUNCUL DI SINI OTOMATIS -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       PAGE: GALERI BARBILLA
+  ═════════════════════════════════════════════════════════ -->
+  <div id="PAGE-GALERI" class="page">
+    <!-- Banner -->
+    <div class="page-banner batik-pattern">
+      <img src="images/hero-jajanan.png" alt="Galeri Barbilla" class="page-banner-img"/>
+      <div class="page-banner-overlay"></div>
+      <div class="page-banner-content">
+        <h1 class="page-banner-title" id="GALERI-TITLE"></h1>
+        <p class="page-banner-sub" id="GALERI-DESC"></p>
+      </div>
+    </div>
+
+    <section class="galeri-section">
+      <div class="container">
+        <!-- Filter Tabs -->
+        <div class="galeri-tabs" id="GALERI-TABS">
+          <button class="galeri-tab active" data-filter="semua" onclick="filterGaleri('semua')">Semua</button>
+          <button class="galeri-tab" data-filter="foto" onclick="filterGaleri('foto')">📷 Foto</button>
+          <button class="galeri-tab" data-filter="video" onclick="filterGaleri('video')">🎬 Video</button>
+        </div>
+
+        <!-- Media Grid -->
+        <div class="galeri-grid" id="GALERI-GRID">
+          <!-- Media akan di-render dari data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="galeri-lightbox" id="GALERI-LIGHTBOX" onclick="closeLightbox()">
+      <button class="lightbox-close" aria-label="Tutup">&times;</button>
+      <div class="lightbox-content" onclick="event.stopPropagation()">
+        <img src="" alt="" class="lightbox-img" id="LIGHTBOX-IMG"/>
+        <video src="" class="lightbox-video" id="LIGHTBOX-VIDEO" controls playsinline></video>
+        <p class="lightbox-caption" id="LIGHTBOX-CAPTION"></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       PAGE: KEMITRAAN
+  ═════════════════════════════════════════════════════════ -->
+  <div id="PAGE-KEMITRAAN" class="page">
+    <!-- Banner -->
+    <div class="page-banner batik-pattern">
+      <img src="images/hero-jajanan.png" alt="Kemitraan Barbilla" class="page-banner-img"/>
+      <div class="page-banner-overlay"></div>
+      <div class="page-banner-content">
+        <h1 class="page-banner-title" id="KEMITRAAN-TITLE"></h1>
+        <p class="page-banner-sub" id="KEMITRAAN-DESC"></p>
+      </div>
+    </div>
+
+    <!-- Daftar Mitra -->
+    <section class="kemitraan-section">
+      <div class="container">
+        <div id="KEMITRAAN-GRID" class="kemitraan-grid">
+          <!-- Kategori mitra akan di-render dari data.js -->
+        </div>
+
+        <!-- CTA Ajakan -->
+        <div class="kemitraan-cta-box" id="KEMITRAAN-CTA">
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+
+  <!-- ════════════════════════════════════════════════════════
+       FOOTER
+       Konten di-render dari data.js
+  ═════════════════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-grid">
+
+        <!-- BRAND -->
+        <div>
+          <div class="footer-logo">
+            <img src="" alt="Logo Barbilla" class="footer-logo-img js-logo-img" />
+            <span class="footer-logo-text js-logo-text"></span>
+          </div>
+          <p class="footer-brand-text" id="FOOTER-BRAND-TEXT"></p>
+          <div class="social-icons" id="FOOTER-SOCIAL"></div>
+        </div>
+
+        <!-- TAUTAN CEPAT -->
+        <div>
+          <h4 class="footer-col-title">Tautan Cepat</h4>
+          <div class="footer-links" id="FOOTER-LINKS"></div>
+        </div>
+
+        <!-- JAM OPERASIONAL -->
+        <div>
+          <h4 class="footer-col-title">Jam Operasional Admin</h4>
+          <div id="FOOTER-JAM"></div>
+        </div>
+
+        <!-- KONTAK -->
+        <div>
+          <h4 class="footer-col-title">Hubungi Kami</h4>
+          <div id="FOOTER-KONTAK"></div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright" id="FOOTER-COPYRIGHT"></p>
+        <div class="footer-legal">
+          <a href="#">Syarat &amp; Ketentuan</a>
+          <a href="#">Kebijakan Privasi</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       TOMBOL WHATSAPP MENGAMBANG
+  ═════════════════════════════════════════════════════════ -->
+  <a id="WA-FLOAT" href="#" target="_blank" rel="noopener noreferrer" class="wa-float"
+    aria-label="Chat via WhatsApp"></a>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       SCRIPTS — data.js HARUS dimuat SEBELUM script.js
+  ═════════════════════════════════════════════════════════ -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>

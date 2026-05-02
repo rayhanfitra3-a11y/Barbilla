@@ -1,0 +1,15 @@
+# Vercel
+.vercel
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backup / Downloads
+Download/
+*.zip
+*.rar
+
+# Python cache (if any)
+__pycache__/
+*.pyc
